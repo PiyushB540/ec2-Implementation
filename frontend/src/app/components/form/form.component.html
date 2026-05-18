@@ -1,0 +1,91 @@
+<div class="form-container">
+  <h2>Submit Information</h2>
+
+  <div *ngIf="successMessage" class="alert alert-success">
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-error">
+    {{ errorMessage }}
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="firstName">First Name:</label>
+      <input
+        type="text"
+        id="firstName"
+        formControlName="firstName"
+        placeholder="Enter first name"
+        class="form-control"
+      />
+      <div *ngIf="submitted && f['firstName'].errors" class="error-message">
+        <div *ngIf="f['firstName'].errors['required']">First Name is required</div>
+        <div *ngIf="f['firstName'].errors['minlength']">First Name must be at least 2 characters</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="lastName">Last Name:</label>
+      <input
+        type="text"
+        id="lastName"
+        formControlName="lastName"
+        placeholder="Enter last name"
+        class="form-control"
+      />
+      <div *ngIf="submitted && f['lastName'].errors" class="error-message">
+        <div *ngIf="f['lastName'].errors['required']">Last Name is required</div>
+        <div *ngIf="f['lastName'].errors['minlength']">Last Name must be at least 2 characters</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email:</label>
+      <input
+        type="email"
+        id="email"
+        formControlName="email"
+        placeholder="Enter email"
+        class="form-control"
+      />
+      <div *ngIf="submitted && f['email'].errors" class="error-message">
+        <div *ngIf="f['email'].errors['required']">Email is required</div>
+        <div *ngIf="f['email'].errors['email']">Enter a valid email</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="phone">Phone (10 digits):</label>
+      <input
+        type="tel"
+        id="phone"
+        formControlName="phone"
+        placeholder="Enter 10-digit phone number"
+        class="form-control"
+      />
+      <div *ngIf="submitted && f['phone'].errors" class="error-message">
+        <div *ngIf="f['phone'].errors['required']">Phone is required</div>
+        <div *ngIf="f['phone'].errors['pattern']">Phone must be 10 digits</div>
+      </div>
+    </div>
+
+    <div class="button-group">
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="loading"
+      >
+        {{ loading ? 'Submitting...' : 'Submit' }}
+      </button>
+      <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="resetForm()"
+        [disabled]="loading"
+      >
+        Reset
+      </button>
+    </div>
+  </form>
+</div>

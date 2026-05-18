@@ -1,0 +1,49 @@
+<div class="table-container">
+  <div class="table-header">
+    <h2>Submitted Data</h2>
+    <button (click)="refreshData()" class="btn-refresh">
+      🔄 Refresh
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    Loading data...
+  </div>
+
+  <div *ngIf="!loading && noData" class="no-data">
+    No data available
+  </div>
+
+  <div *ngIf="!loading && !noData" class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Created At</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of formDataList">
+          <td>{{ item.firstName }}</td>
+          <td>{{ item.lastName }}</td>
+          <td>{{ item.email }}</td>
+          <td>{{ item.phone }}</td>
+          <td>{{ formatDate(item.createdAt) }}</td>
+          <td>
+            <button
+              (click)="deleteRecord(item.id)"
+              class="btn-delete"
+              title="Delete record"
+            >
+              🗑️ Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
