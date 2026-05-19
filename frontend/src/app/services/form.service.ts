@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, BehaviorSubject } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 export interface FormData {
   id?: string;
@@ -15,7 +16,7 @@ export interface FormData {
   providedIn: 'root'
 })
 export class FormService {
-  private apiUrl = 'http://localhost:3000/api/forms';
+  private apiUrl = `${environment.apiUrl}/forms`;
   private formDataSubject = new BehaviorSubject<FormData[]>([]);
   public formData$ = this.formDataSubject.asObservable();
 

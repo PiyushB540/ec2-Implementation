@@ -4,8 +4,8 @@
   "description": "Angular form application",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
+    "start": "node init && ng serve --host 0.0.0.0 --proxy-config proxy.conf.json",
+    "build": "node init && ng build",
     "test": "ng test",
     "lint": "ng lint"
   },
